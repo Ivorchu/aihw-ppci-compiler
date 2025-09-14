@@ -10,9 +10,12 @@ class RiscvRegister(Register):
     def __repr__(self):
         if self.is_colored:
             return get_register(self.color).name
-            return f"{self.name}={self.color}"
         else:
             return self.name
+
+    @classmethod
+    def from_num(cls, num):
+        return num2regmap[num]
 
 
 class RiscvProgramCounterRegister(Register):
@@ -22,9 +25,17 @@ class RiscvProgramCounterRegister(Register):
 class RiscvFRegister(Register):
     bitsize = 32
 
+    @classmethod
+    def from_num(cls, num):
+        return fnum2regmap[num]
+
 
 class RiscvCsrRegister(Register):
     bitsize = 32
+
+    @classmethod
+    def from_num(cls, num):
+        return csrnum2regmap[num]
 
 
 def get_register(n):
@@ -187,9 +198,11 @@ fregisters = [
 
 RiscvFRegister.registers = fregisters
 num2regmap = {r.num: r for r in registers}
+fnum2regmap = {r.num: r for r in fregisters}
 
 gdb_registers = registers + [PC]
 RiscvCsrRegister.registers = [MSTATUS, MIE, MTVEC, MEPC, MCAUSE, MHARTID, FRM]
+csrnum2regmap = {r.num: r for r in RiscvCsrRegister.registers}
 
 register_classes_hwfp = [
     RegisterClass(
