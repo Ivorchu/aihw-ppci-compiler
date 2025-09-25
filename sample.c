@@ -2,9 +2,14 @@
 
 
 int main() {
-    int a1 = 4;
-    int a2 = 3;
-    int ar;
-    theta(ar, a1, a2);
-    return 0;
+   unsigned int input1;
+   unsigned int input2;
+   asm(
+        "addi %0, %1, 5"
+        :
+        : "r"(input1), "r"(input2)
+        :
+    );
+
+    return input1;
 }

@@ -75,6 +75,17 @@ from .rvc_instructions import (
     CSwsp,
     rvcisa,
 )
+
+from .relocations import (
+    BImm12Relocation,
+    BImm20Relocation,
+    Abs32Imm20Relocation,
+    RelImm20Relocation,
+    Abs32Imm12Relocation,
+    RelImm12Relocation,
+    AbsAddr32Relocation,
+)
+
 from .rvf_instructions import movf, rvfisa
 from .rvfx_instructions import rvfxisa
 
@@ -305,6 +316,21 @@ class RiscvArch(Architecture):
             retval_loc = self.determine_rv_location(rv[0])
             yield RegisterUseDef(defs=(retval_loc,))
             yield self.move(rv[1], retval_loc)
+
+    def get_reloc_type(self, reloc_type, symbol):
+        mapping = {
+            BImm12Relocation.name: 12,     # R_RISCV_BRANCH
+            BImm20Relocation.name: 13,     # R_RISCV_JAL
+            Abs32Imm20Relocation.name: 22, # R_RISCV_HI20
+            Abs32Imm12Relocation.name: 23, # R_RISCV_LO12_I
+            RelImm20Relocation.name: 19,   # R_RISCV_PCREL_HI20
+            RelImm12Relocation.name: 20,   # R_RISCV_PCREL_LO12_I
+            AbsAddr32Relocation.name: 2,   # R_RISCV_32
+        }
+        try:
+            return mapping[reloc_type]
+        except KeyError:
+            raise NotImplementedError(f"Unsupported relocation {reloc_type}")
 
     def gen_function_enter(self, args):
         arg_types = [a[0] for a in args]
