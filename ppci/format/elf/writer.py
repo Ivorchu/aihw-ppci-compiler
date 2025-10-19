@@ -34,6 +34,8 @@ def write_elf(obj, f, type="executable"):
         "x86_64": (64, Endianness.LITTLE),
         "xtensa": (32, Endianness.LITTLE),
         "riscv": (32, Endianness.LITTLE),
+        # TODO: know what this actually is
+        "atalla": (32, Endianness.BIG),
     }
     bits, endianity = mapping[obj.arch.name]
     elf_file = ElfFile(bits=bits, endianness=endianity)

@@ -2,7 +2,7 @@ from ... import ir
 from ..registers import Register, RegisterClass
 
 class AtallaRegister(Register):
-    bitsize = 64
+    bitsize = 32
 
     def __repr__(self):
         if self.is_colored:
@@ -10,6 +10,12 @@ class AtallaRegister(Register):
             return f"{self.name}={self.color}"
         else:
             return self.name
+
+    @classmethod
+    def from_num(cls, num):
+        """Retrieve the singleton instance of the given
+        register number."""
+        return num2regmap[num]
 
 class AtallaProgramCounterRegister(Register):
     bitsize = 32
